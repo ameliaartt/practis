@@ -4,7 +4,6 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        // Сначала прогоняем все тесты
         RPNCalculatorTest.main(args);
 
         System.out.println("\nДемонстрация работы RPN-калькулятора");
