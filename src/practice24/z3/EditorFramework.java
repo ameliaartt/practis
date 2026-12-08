@@ -3,7 +3,6 @@ package practice24.z3;
 import javax.swing.*;
 import java.awt.*;
 
-// 5. Каркас приложения (Framework)
 public class EditorFramework {
     private IDocument currentDocument;
     private ICreateDocument documentFactory;
@@ -21,11 +20,9 @@ public class EditorFramework {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLayout(new BorderLayout());
 
-        // Создание меню
         JMenuBar menuBar = new JMenuBar();
         JMenu fileMenu = new JMenu("File");
 
-        // Пункт New
         JMenuItem newItem = new JMenuItem("New");
         newItem.addActionListener(e -> {
             currentDocument = documentFactory.createNew();
@@ -33,7 +30,6 @@ public class EditorFramework {
             updateUI();
         });
 
-        // Пункт Open
         JMenuItem openItem = new JMenuItem("Open");
         openItem.addActionListener(e -> {
             String fileName = JOptionPane.showInputDialog(frame, "Введите имя файла для открытия:");
@@ -44,7 +40,6 @@ public class EditorFramework {
             }
         });
 
-        // Пункт Save
         JMenuItem saveItem = new JMenuItem("Save");
         saveItem.addActionListener(e -> {
             if (currentDocument != null) {
@@ -55,11 +50,10 @@ public class EditorFramework {
             }
         });
 
-        // Пункт Exit
+
         JMenuItem exitItem = new JMenuItem("Exit");
         exitItem.addActionListener(e -> System.exit(0));
 
-        // Сборка меню
         fileMenu.add(newItem);
         fileMenu.add(openItem);
         fileMenu.add(saveItem);
@@ -69,7 +63,6 @@ public class EditorFramework {
 
         frame.setJMenuBar(menuBar);
 
-        // Рабочая область
         textArea = new JTextArea("Используйте меню File для создания или открытия документа.\nЛоги операций выводятся в консоль.");
         textArea.setEditable(false);
         textArea.setFont(new Font("Monospaced", Font.PLAIN, 14));
@@ -86,14 +79,9 @@ public class EditorFramework {
         }
     }
 
-    // 6. Демонстрация работы каркаса
     public static void main(String[] args) {
-        // Запуск в потоке диспетчеризации событий Swing
         SwingUtilities.invokeLater(() -> {
-            // Во время запуска приложения определяется, какая конкретная фабрика будет использована
             ICreateDocument textFactory = new CreateTextDocument();
-
-            // Каркас оперирует абстракциями, не зная о конкретном классе TextDocument
             new EditorFramework(textFactory);
         });
     }
